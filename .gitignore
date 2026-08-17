@@ -1,0 +1,10 @@
+*.out
+*.o
+*.tar
+*.exe
+
+bin/
+build/
+
+.DS_Store
+.vscode/
