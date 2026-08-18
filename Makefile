@@ -1,6 +1,6 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -std=c99
-TARGET = shell
+TARGET = processflow
 
 SRCS = $(wildcard *.c)
 OBJS = $(SRCS:.c=.o)
