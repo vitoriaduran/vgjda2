@@ -32,7 +32,112 @@ Task tarefas[MAX_TASK];
 int total_tarefas = 0;
 
 Job jobs [MAX_JOBS];
-int total_jobs;
+int total_jobs = 0;
 
 int total_jobs_id = 1;
 
+Task* buscar_task(const char *nome){
+    for (int i = 0; i < total_tarefas; i++){
+        if(strcmp(tarefas[i].nome, nome)== 0){
+            return &tarefas[i];
+        }
+    }
+    return NULL;
+}
+
+int main(){
+    char linha[MAX_STR];
+    while(1){
+        printf("processflow> ");
+        fflush(stdout);
+
+        if (fgets(linha, sizeof(linha), stdin) == NULL){
+            printf("\n Saindo do processflow... \n");
+            break;
+        }
+
+        linha[strcspn(linha, "\n")] = '\0'; // remove o \n
+
+        if (strlen(linha) == 0){ // ignora linha vazia
+            continue;
+        }
+
+        // tratando o comando exit
+        if (strcmp(linha, "exit") == 0){
+            printf("saindo do processflow... \n");
+            break;
+        }
+
+        char *comando = strtok(linha, " ");
+        if (comando == NULL) continue;
+
+        // trata o cadastro
+        if (strcmp(comando, "task") == 0){
+            char *nome = strtok(NULL, " ");
+            char *progama = strtok(NULL, " ");
+            
+            // verifica se informou o nome e o programa
+            if(nome && progama){
+                Task *t = &tarefas[total_tarefas];
+                strcpy(t->nome, nome);
+                strcpy(t->progama, progama);
+
+                // le argumentos adicionais
+                t->args[0] = (char *)malloc(strlen(progama) + 1);
+                strcpy(t->args[0], progama);
+
+                int arg_idx = 1;
+                char *arg = strtok(NULL, " ");
+                while (arg != NULL && arg_idx < MAX_ARGS - 1){
+                    t->args[arg_idx] = (char *)malloc(strlen(arg) + 1);
+                    strcpy(t->args[arg_idx], arg);
+
+                    arg_idx++;
+                    arg = strtok(NULL, " ");
+                }
+                t->args[arg_idx] = NULL;
+
+                t->arquivo_entrada[0] = '\0';
+                t->arquivo_saida[0] = '\0';
+                t->append = 0;
+
+                total_tarefas++;
+                printf("Task '%s' cadastrada com sucesso.\n", nome);
+            }
+            else{
+                printf("Sintaxe incorreta. Uso: task <nome> <programa> [args...]\n");
+            }
+        }
+        else if(strcmp(comando, "run") == 0){
+            char *nome_tarefa = strtok(NULL, " ");
+            if (nome_tarefa){
+                Task *t = buscar_task(nome_tarefa);
+                if (t != NULL){
+                    pid_t pid = fork();
+                    if (pid == 0){
+                        // processo filho executa o programa
+                        execvp(t->progama, t->args);
+                        perror("Erro ao executar o comando\n");
+                        exit(EXIT_FAILURE);
+                    }
+                    else if (pid > 0){
+                        // processo pai espera o filho terminar
+                        int status;
+                        waitpid(pid, &status, 0);
+                    }
+                    else{
+                        perror("Erro no fork");
+                    }
+                } else {
+                    printf("Task '%s' nao encontrada. \n", nome_tarefa);
+                }
+            } else {
+                printf("Uso incorreto. Sintaxe: run <nome_da_task>\n");
+            }
+        } else {
+            printf("Comando desconhecido: %s\n", comando);
+        }
+    }
+    
+    return 0;
+}
