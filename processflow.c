@@ -56,7 +56,7 @@ int main(){
             break;
         }
 
-        linha[strcspn(linha, "\n")] = '\0'; // remove o \n
+        linha[strcspn(linha, "\r\n")] = '\0'; // remove o \n
 
         if (strlen(linha) == 0){ // ignora linha vazia
             continue;
@@ -88,6 +88,8 @@ int main(){
 
                 int arg_idx = 1;
                 char *arg = strtok(NULL, " ");
+
+                //le os argumentos ate o final
                 while (arg != NULL && arg_idx < MAX_ARGS - 1){
                     t->args[arg_idx] = (char *)malloc(strlen(arg) + 1);
                     strcpy(t->args[arg_idx], arg);
@@ -107,6 +109,8 @@ int main(){
             else{
                 printf("Sintaxe incorreta. Uso: task <nome> <programa> [args...]\n");
             }
+
+            continue;
         }
         else if(strcmp(comando, "run") == 0){
             char *nome_tarefa = strtok(NULL, " ");
@@ -134,7 +138,82 @@ int main(){
             } else {
                 printf("Uso incorreto. Sintaxe: run <nome_da_task>\n");
             }
-        } else {
+        } 
+        //execuçao sequencial
+        if (strcmp(comando, "seq") == 0){
+            char *nome_tarefa = strtok(NULL, " ");
+            if (!nome_tarefa){
+                printf("Uso incorreto. Sintaxe: seq <task1> [task2 ...]\n");
+            }
+            else{
+                while(nome_tarefa != NULL){
+                    Task *t = buscar_task(nome_tarefa);
+                    if (t != NULL){
+                        pid_t pid = fork();
+                        if (pid == 0){
+                            execvp(t->progama, t->args);
+                            perror("Erro no execpv");
+                            exit(EXIT_FAILURE);
+                        }
+                        else if(pid > 0){
+                            int status;
+                            waitpid(pid, &status, 0);
+                        }
+                        else{
+                            perror("Erro no fork");
+                        }
+                    }
+                    else{
+                        printf("Task '%s' nao encontrada.\n",  nome_tarefa);
+
+                    }
+                    nome_tarefa =  strtok(NULL, " ");
+                }
+            }
+        }
+        //paralelo
+        else if (strcmp(comando, "par") == 0){
+            char *nome_tarefa =  strtok(NULL, " ");
+            if (!nome_tarefa){
+                printf("Uso incorreto. Sintaxe: seq <task1> [task2 ...]\n");
+            }
+            else{
+                pid_t pids[MAX_TASK];
+                int total_pids = 0;
+                while(nome_tarefa != NULL){
+                    Task *t = buscar_task(nome_tarefa);
+                    if (t != NULL){
+                
+                        pid_t pid = fork();
+                        if (pid == 0){
+                            execvp(t->progama, t->args);
+                            perror("Erro no execpv");
+                            exit(EXIT_FAILURE);
+                        }
+                        else if (pid > 0){
+
+                            pids[total_pids++] = pid;
+                        }
+                        else{
+                            perror("Erro no fork");
+                        }
+                    
+                    
+                    }
+                    else{
+                        printf("Task '%s' nao encontrada.\n", nome_tarefa);
+                    }
+                    nome_tarefa = strtok(NULL, " ");
+                }
+                //pai roda esse loop para guardar a finalizaçao de cada um
+                for (int i = 0; i < total_pids; i ++){
+                    int status;
+                    waitpid(pids[i], &status, 0 );
+                }
+
+            }
+        }
+        else {
             printf("Comando desconhecido: %s\n", comando);
         }
     }

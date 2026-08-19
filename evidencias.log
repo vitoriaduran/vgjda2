@@ -126,3 +126,95 @@ saindo do processflow...
 [?2004lexit
 
 Script done on 2026-08-18 16:20:16-03:00 [COMMAND_EXIT_CODE="0"]
+Script started on 2026-08-19 13:07:16-03:00 [TERM="xterm-256color" TTY="/dev/pts/4" COLUMNS="163" LINES="15"]
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ whoi[Kami
+[?2004lgabyv
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ pwd
+[?2004l/home/gabyv/vgjda2
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ pwdwhoamiscript -a evidencias.logwhoami[K[3Ppwdwhoamiscript -a evidencias.log[16Pgit pushcommit -m "fazendo a estrutura das structs"[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cadd .[K[1P.[4Pexit./processflowmake[K[1Ppwdwhoami[3Ppwdmake[1Ppwdwhoami[2Pdateexit./processflowexit[Kdatewhoami[3Ppwdmake./processflowexit[Kgit add. .commit -m "fazendo a estrutura das structs"[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cpush[Kscript -a evidencias.logwhoami[K[3Ppwd[Kdate
+[?2004lWed Aug 19 13:07:45 -03 2026
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ make clean
+[?2004lrm -f *.o processflow *.out *.tar
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ make
+[?2004lgcc -Wall -Wextra -std=c99 -c processflow.c -o processflow.o
+[01m[Kprocessflow.c:[m[K In function ‘[01m[Kmain[m[K’:
+[01m[Kprocessflow.c:150:29:[m[K [01;31m[Kerror: [m[Kimplicit declaration of function ‘[01m[Kexecpv[m[K’; did you mean ‘[01m[Kexecvp[m[K’? [[01;31m[K]8;;https://gcc.gnu.org/onlinedocs/gcc-15.2.0/gcc/Warning-Options.html#index-Wimplicit-function-declaration-Wimplicit-function-declaration]8;;[m[K]
+  150 |                             [01;31m[Kexecpv[m[K(t->progama, t->args);
+      |                             [01;31m[K^~~~~~[m[K
+      |                             [32m[Kexecvp[m[K
+[01m[Kprocessflow.c:191:53:[m[K [01;31m[Kerror: [m[Kexpected ‘[01m[K;[m[K’ before ‘[01m[K}[m[K’ token
+  191 |                             pids[total_pids++] = pid
+      |                                                     [01;31m[K^[m[K
+      |                                                     [32m[K;[m[K
+  192 |                         [32m[K}[m[K
+      |                         [32m[K~[m[K                            
+make: *** [Makefile:14: processflow.o] Error 1
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ make clean
+[?2004lrm -f *.o processflow *.out *.tar
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ make
+[?2004lgcc -Wall -Wextra -std=c99 -c processflow.c -o processflow.o
+[01m[Kprocessflow.c:[m[K In function ‘[01m[Kmain[m[K’:
+[01m[Kprocessflow.c:185:29:[m[K [01;31m[Kerror: [m[Kimplicit declaration of function ‘[01m[Kexecpv[m[K’; did you mean ‘[01m[Kexecvp[m[K’? [[01;31m[K]8;;https://gcc.gnu.org/onlinedocs/gcc-15.2.0/gcc/Warning-Options.html#index-Wimplicit-function-declaration-Wimplicit-function-declaration]8;;[m[K]
+  185 |                             [01;31m[Kexecpv[m[K(t->progama, t->args);
+      |                             [01;31m[K^~~~~~[m[K
+      |                             [32m[Kexecvp[m[K
+make: *** [Makefile:14: processflow.o] Error 1
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ make clean
+[?2004lrm -f *.o processflow *.out *.tar
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ make
+[?2004lgcc -Wall -Wextra -std=c99 -c processflow.c -o processflow.o
+gcc -Wall -Wextra -std=c99 -o processflow processflow.o
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ ./processflow
+[?2004lprocessflow> task t1 sleeo   p 2
+Task 't1' cadastrada com sucesso.
+Comando desconhecido: task
+processflow> task t2 echo "' "^[[Df      "^[[D     "^[[D^[[D          "finalizou t1 2"
+Task 't2' cadastrada com sucesso.
+Comando desconhecido: task
+processflow> seq t2 1 t2
+"finalizou t2"
+processflow> par t1 t2
+"finalizou t2"
+processflow> ^[[A    make clean
+Comando desconhecido: make
+processflow> exit
+saindo do processflow... 
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ make clean
+[?2004lrm -f *.o processflow *.out *.tar
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ make
+[?2004lgcc -Wall -Wextra -std=c99 -c processflow.c -o processflow.o
+gcc -Wall -Wextra -std=c99 -o processflow processflow.o
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ ,/p[K[K[K./processflow
+[?2004lprocessflow> task t1 sleep 2
+Task 't1' cadastrada com sucesso.
+Comando desconhecido: task
+processflow> task t1 ""          m exit
+saindo do processflow... 
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ make clean
+[?2004lrm -f *.o processflow *.out *.tar
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ make
+[?2004lgcc -Wall -Wextra -std=c99 -c processflow.c -o processflow.o
+gcc -Wall -Wextra -std=c99 -o processflow processflow.o
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ tas[K[K[Ktask t1 sleep 2
+[?2004lCommand 'task' not found, but can be installed with:
+sudo apt install taskwarrior
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ make clean
+[?2004lrm -f *.o processflow *.out *.tar
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ make
+[?2004lgcc -Wall -Wextra -std=c99 -c processflow.c -o processflow.o
+gcc -Wall -Wextra -std=c99 -o processflow processflow.o
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ ,[K./processflow
+[?2004lprocessflow> tas  k t1 sleep 2
+Task 't1' cadastrada com sucesso.
+processflow> seq     task t2 echo "task t2 finalizada"
+Task 't2' cadastrada com sucesso.
+processflow> seq t1 t2
+"task t2 finalizada"
+processflow> par t1 t2
+"task t2 finalizada"
+processflow> exir t
+saindo do processflow... 
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ exot[K[Kit
+[?2004lexit
+
+Script done on 2026-08-19 13:38:38-03:00 [COMMAND_EXIT_CODE="0"]
