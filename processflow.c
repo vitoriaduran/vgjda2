@@ -5,6 +5,7 @@
 #include <sys/wait.h>
 #include <fcntl.h>
 
+
 #define MAX_STR 256
 #define MAX_ARGS 32
 
@@ -246,6 +247,18 @@ int main(int argc, char *argv[]){
                     waitpid(pids[i], &status, 0 );
                 }
 
+            }
+        }
+        else if(strcmp(comando, "workdir") == 0){
+            char *diretorio = strtok(NULL, " ");
+            if (diretorio == NULL){
+                printf("Uso incorreto. Sintaxe: workdir <diretorio>\n");
+            }
+            else if (chdir(diretorio) == 0){
+                 printf("Diretorio de trabalho alterado para: %s\n", diretorio);
+            }
+            else{
+                perror("Erro ao alterar o diretorio");
             }
         }
         else {
