@@ -1,0 +1,7 @@
+# Este e um comentario e deve ser ignorado
+task t1 echo "Iniciando o teste via arquivo"
+task t2 sleep 2
+task t3 echo "Fim da execucao do workflow"
+
+seq t1 t2 t3
+exit

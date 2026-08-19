@@ -45,18 +45,49 @@ Task* buscar_task(const char *nome){
     return NULL;
 }
 
-int main(){
+int main(int argc, char *argv[]){
+    FILE *entrada =  stdin;
+    int modo_interativo = 1;
+
+    //verifica a qtn de argumentos
+    if (argc > 2){
+        fprintf(stderr, "Uso: ./processflow [workflowFile]\n");
+        return 1;
+        
+    }
+    if (argc == 2){
+        entrada =  fopen(argv[1], "r");
+        if (entrada == NULL){
+            perror("Erro ao abrir o arquivo workflow");
+            return 1;
+        }
+        modo_interativo = 0;
+    }
+    
     char linha[MAX_STR];
     while(1){
-        printf("processflow> ");
-        fflush(stdout);
+        if (modo_interativo){
+             printf("processflow> ");
+             fflush(stdout);
 
-        if (fgets(linha, sizeof(linha), stdin) == NULL){
-            printf("\n Saindo do processflow... \n");
+        }
+
+        if (fgets(linha, sizeof(linha), entrada) == NULL){
+            if (modo_interativo){
+                printf("\n Saindo do processflow... \n");
+            
+            }
             break;
         }
 
+        if (!modo_interativo){
+            printf("%s", linha);
+        }
+
         linha[strcspn(linha, "\r\n")] = '\0'; // remove o \n
+        if (strlen(linha) == 0 || linha[0] == '#'){ // ignora linha vazia e comentarios
+            continue;
+        }
 
         if (strlen(linha) == 0){ // ignora linha vazia
             continue;
@@ -64,7 +95,9 @@ int main(){
 
         // tratando o comando exit
         if (strcmp(linha, "exit") == 0){
-            printf("saindo do processflow... \n");
+            if (modo_interativo){
+                printf("saindo do processflow... \n");
+            }
             break;
         }
 
@@ -104,7 +137,9 @@ int main(){
                 t->append = 0;
 
                 total_tarefas++;
-                printf("Task '%s' cadastrada com sucesso.\n", nome);
+                if (modo_interativo){
+                    printf("Task '%s' cadastrada com sucesso.\n", nome);
+                }
             }
             else{
                 printf("Sintaxe incorreta. Uso: task <nome> <programa> [args...]\n");
@@ -140,7 +175,7 @@ int main(){
             }
         } 
         //execuçao sequencial
-        if (strcmp(comando, "seq") == 0){
+        else if (strcmp(comando, "seq") == 0){
             char *nome_tarefa = strtok(NULL, " ");
             if (!nome_tarefa){
                 printf("Uso incorreto. Sintaxe: seq <task1> [task2 ...]\n");
@@ -217,6 +252,8 @@ int main(){
             printf("Comando desconhecido: %s\n", comando);
         }
     }
-    
+    if (!modo_interativo){
+        fclose(entrada);
+    }
     return 0;
 }
