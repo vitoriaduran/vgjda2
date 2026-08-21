@@ -342,116 +342,116 @@ int main(int argc, char *argv[]){
             }
         }
 
-        //run: execucao simples
-        else if(strcmp(comando, "run") == 0){
-            char *nome_tarefa = strtok(NULL, " \t");
-            if (nome_tarefa){
-                Task *t = buscar_task(nome_tarefa);
+       // Comando run
+        else if (strcmp(comando, "run") == 0) {
+            char *subcomando = strtok(NULL, " \t");
 
-                if (t != NULL){
-                    pid_t pid = executar_task(t);
-            
-                    if (pid > 0){
-                        // processo pai espera o filho terminar
-                        int status;
-                        waitpid(pid, &status, 0);
-                    }
-                    } else {
-                        printf("Task '%s' nao encontrada. \n", nome_tarefa);
-                    }
-            } else {
-                printf("Uso incorreto. Sintaxe: run <nome_da_task>\n");
+            if (subcomando == NULL) {
+                printf("Uso incorreto. Sintaxe:\n");
+                printf("  run <tarefa>\n");
+                printf("  run sequential <tarefa1> [tarefa2 ...]\n");
+                printf("  run parallel <tarefa1> [tarefa2 ...]\n");
+                printf("  run pipe <tarefa1> <tarefa2> [tarefa3 ...]\n");
+                continue;
             }
-        } 
-        //execuçao sequencial
-        else if (strcmp(comando, "seq") == 0){
-            char *nome_tarefa = strtok(NULL, " \t");
-            if (!nome_tarefa){
-                printf("Uso incorreto. Sintaxe: seq <task1> [task2 ...]\n");
-            }
-            else{
-                while(nome_tarefa != NULL){
-                    Task *t = buscar_task(nome_tarefa);
-                    if (t != NULL){
-                        pid_t pid = executar_task(t);
-                        if(pid > 0){
-                            int status;
-                            waitpid(pid, &status, 0);
+
+            // 1. Execucao SEQUENCIAL
+            if (strcmp(subcomando, "sequential") == 0) {
+                char *nome_tarefa = strtok(NULL, " \t");
+                if (!nome_tarefa) {
+                    printf("Uso incorreto. Sintaxe: run sequential <tarefa1> [tarefa2 ...]\n");
+                } else {
+                    while (nome_tarefa != NULL) {
+                        Task *t = buscar_task(nome_tarefa);
+                        if (t != NULL) {
+                            pid_t pid = executar_task(t);
+                            if (pid > 0) {
+                                int status;
+                                waitpid(pid, &status, 0);
+                            }
+                        } else {
+                            printf("Erro: Task '%s' nao encontrada.\n", nome_tarefa);
                         }
+                        nome_tarefa = strtok(NULL, " \t");
                     }
-                    else{
-                        printf("Task '%s' nao encontrada.\n",  nome_tarefa);
-
-                    }
-                    nome_tarefa =  strtok(NULL, " \t");
                 }
             }
-        }
-        //paralelo
-        else if (strcmp(comando, "par") == 0){
-            char *nome_tarefa =  strtok(NULL, " \t");
-            if (!nome_tarefa){
-                printf("Uso incorreto. Sintaxe: par <task1> [task2 ...]\n");
-            }
-            else{
-                pid_t pids[MAX_TASK];
-                int total_pids = 0;
-                while(nome_tarefa != NULL){
-                    Task *t = buscar_task(nome_tarefa);
-                    if (t != NULL){
-                
-                        pid_t pid = executar_task(t);
-                        if (pid > 0){
+            // 2. Execucao PARALELA
+            else if (strcmp(subcomando, "parallel") == 0) {
+                char *nome_tarefa = strtok(NULL, " \t");
+                if (!nome_tarefa) {
+                    printf("Uso incorreto. Sintaxe: run parallel <tarefa1> [tarefa2 ...]\n");
+                } else {
+                    pid_t pids[MAX_TASK];
+                    int total_pids = 0;
 
-                            pids[total_pids++] = pid;
+                    while (nome_tarefa != NULL) {
+                        Task *t = buscar_task(nome_tarefa);
+                        if (t != NULL) {
+                            pid_t pid = executar_task(t);
+                            if (pid > 0) {
+                                pids[total_pids++] = pid;
+                            }
+                        } else {
+                            printf("Erro: Task '%s' nao encontrada.\n", nome_tarefa);
                         }
+                        nome_tarefa = strtok(NULL, " \t");
                     }
-                    else{
-                        printf("Task '%s' nao encontrada.\n", nome_tarefa);
+
+                    for (int i = 0; i < total_pids; i++) {
+                        int status;
+                        waitpid(pids[i], &status, 0);
+                    }
+                }
+            }
+            // 3. Execucao em PIPE
+            else if (strcmp(subcomando, "pipe") == 0) {
+                Task *tasks_pipe[MAX_TASK];
+                int count = 0;
+
+                char *nome_tarefa = strtok(NULL, " \t");
+                while (nome_tarefa != NULL && count < MAX_TASK) {
+                    Task *t = buscar_task(nome_tarefa);
+                    if (t != NULL) {
+                        tasks_pipe[count++] = t;
+                    } else {
+                        printf("Erro: Task '%s' nao encontrada.\n", nome_tarefa);
                     }
                     nome_tarefa = strtok(NULL, " \t");
                 }
-                //pai roda esse loop para guardar a finalizaçao de cada um
-                for (int i = 0; i < total_pids; i ++){
-                    int status;
-                    waitpid(pids[i], &status, 0 );
-                }
 
+                if (count >= 2) {
+                    executar_pipe(tasks_pipe, count);
+                } else {
+                    printf("Erro: O pipe requer pelo menos 2 tarefas validas.\n");
+                }
+            }
+            // 4. Execucao simples run <nome_tarefa>
+            else {
+                Task *t = buscar_task(subcomando);
+                if (t != NULL) {
+                    pid_t pid = executar_task(t);
+                    if (pid > 0) {
+                        int status;
+                        waitpid(pid, &status, 0);
+                    }
+                } else {
+                    printf("Erro: Task '%s' nao encontrada.\n", subcomando);
+                }
             }
         }
-        //pipe
-        else if (strcmp(comando, "pipe") == 0){
-            Task *tasks_pipe[MAX_TASK];
-            int count = 0;
 
-            char *nome_tarefa = strtok(NULL, " \t");
-            while (nome_tarefa != NULL && count < MAX_TASK){
-                Task *t = buscar_task(nome_tarefa);
-                if (t != NULL){
-                    tasks_pipe[count++] = t;
-                }
-                else{
-                    printf("Task '%s' nao encontrada.\n", nome_tarefa);
-                }
-                nome_tarefa = strtok(NULL, " \t");
-            }
-            if (count >=2){
-                executar_pipe(tasks_pipe, count);
-            }
-            else{
-                printf("Uso incorreto ou tasks insuficientes. Sintaxe: pipe <task1> <task2> [task3 ...]\n");
-            }
-
-        }
-        else if(strcmp(comando, "workdir") == 0){
+        // Alteracao do diretorio de Trabalho
+        else if (strcmp(comando, "workdir") == 0) {
             char *diretorio = strtok(NULL, " \t");
-            if (diretorio == NULL){
+
+            if (diretorio == NULL) {
                 printf("Uso incorreto. Sintaxe: workdir <diretorio>\n");
-            }
-            else if (chdir(diretorio) == 0){
-                 printf("Diretorio de trabalho alterado para: %s\n", diretorio);
-            }
-            else{
+
+            } else if (chdir(diretorio) == 0) {
+                printf("Diretorio de trabalho alterado para: %s\n", diretorio);
+
+            } else {
                 perror("Erro ao alterar o diretorio");
             }
         }
@@ -459,9 +459,12 @@ int main(int argc, char *argv[]){
             printf("Comando desconhecido: %s\n", comando);
         }
     }
+
     limpar_memoria_tasks();
-    if (!modo_interativo){
+
+    if (!modo_interativo) {
         fclose(entrada);
     }
+
     return 0;
 }
