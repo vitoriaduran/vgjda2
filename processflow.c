@@ -45,6 +45,17 @@ Task* buscar_task(const char *nome){
     }
     return NULL;
 }
+
+// Remove aspas simples e duplas do início/fim da string
+void remover_aspas(char *str) {
+    if (str == NULL) return;
+    size_t len = strlen(str);
+    if (len >= 2 && ((str[0] == '"' && str[len - 1] == '"') || (str[0] == '\'' && str[len - 1] == '\''))) {
+        memmove(str, str + 1, len - 2);
+        str[len - 2] = '\0';
+    }
+}
+
 //funcao para limpar memoria alocada para os argumentis das tasks
 void limpar_memoria_tasks(){
     for (int i = 0; i < total_tarefas; i++){
@@ -99,6 +110,90 @@ pid_t executar_task(Task *t){
         exit (EXIT_FAILURE);
     }
     return pid; //retorna o pid para o processo pai
+
+}
+
+//funcao que gerencia o encadeamento das tarefas via pipe
+void executar_pipe(Task **tasks_pipe, int count){
+    //se tem menos de 2 pipes, nao pode funcionar
+    if (count < 2){
+        printf("Uso incorreto. Sintaxe: run pipe <task1> <task2> [task3 ...]\n");
+        return;
+    }
+
+    //matriz para armazenar 
+    int pipes[count -1][2];
+
+    //cria todos os pipes antes do sistema fazer o fork
+    for (int i = 0; i< count -1; i++){
+        if (pipe(pipes[i]) < 0){
+            perror("Erro ao criar o pipe");
+            return;
+        }
+    }
+    //guarda o pid de cada processo filho
+    pid_t pids[MAX_TASK];
+
+    //loop principal: cria um processo filho para cada tarefa
+    for (int i = 0; i < count; i++){
+        pids[i] = fork();
+        if (pids[i] < 0){
+            perror("Erro no fork do pipe");
+            return;
+        }
+
+        //executado pelo filho
+        if(pids[i] == 0){
+            //se nao for a primeira tarefa, ela deve ler a entrada do pipe anterior
+            if ( i > 0){
+                dup2(pipes[i - 1][0], STDIN_FILENO);
+            }
+            //se nao for a ultima tarefa deve manter a saida para o proximo pipe
+            if (i < count -1){
+                dup2(pipes[i][1], STDOUT_FILENO);
+            }
+            // o filho precisa fechar as pontas originais herdada pelo pipe
+            for (int j = 0; j < count - 1; j++){
+                close(pipes[j][0]); //fecha o lado de leitura
+                close(pipes[j][1]); // fecha o lado de escrita
+            }
+
+            //trata o redirecionamento opcional de arq entrada se o usuario fizer append, input
+            if (tasks_pipe[i] -> arquivo_entrada[0] != '\0'){
+                int fd_in = open(tasks_pipe[i] -> arquivo_entrada, O_RDONLY);
+                if (fd_in >= 0){
+                    dup2(fd_in, STDIN_FILENO); //redireciona stdin para o arquivo
+                    close(fd_in);
+                }
+            }
+            // Trata o redirecionamento opcional de arquivo de saida se o usuario fizer  
+            if (tasks_pipe[i]->arquivo_saida[0] != '\0') {
+                //define as flags: modo escrita, cria arquivo se nao existir e decide se anexa ou sobrescreve
+                int flags = O_WRONLY | O_CREAT | (tasks_pipe[i]->append ? O_APPEND : O_TRUNC);
+                int fd_out = open(tasks_pipe[i]->arquivo_saida, flags, 0644); // Abre com permissão de leitura/escrita
+                if (fd_out >= 0) { 
+                    dup2(fd_out, STDOUT_FILENO); // Redireciona STDOUT para o arquivo
+                    close(fd_out);
+                }
+            }
+            execvp(tasks_pipe[i] -> programa, tasks_pipe[i]-> args);
+            perror("Erro ao executar progama no pipe");
+            exit(EXIT_FAILURE);
+        }
+    }
+    //codigo executado pelo processo pai
+    //fecha todas as extremidade do pipe
+    for (int i = 0; i< count - 1; i++){
+        close(pipes[i][0]);
+        close(pipes[i][1]);
+    }
+
+    //o pai aguarda a finalizaçao de cada processo filho
+    for (int i = 0; i < count; i++){
+        int status;
+        waitpid(pids[i], &status, 0);
+    }
+
 
 }
 int main(int argc, char *argv[]){
@@ -180,6 +275,7 @@ int main(int argc, char *argv[]){
 
                 //le os argumentos ate o final
                 while (arg != NULL && arg_idx < MAX_ARGS - 1){
+                    remover_aspas(arg);
                     t->args[arg_idx] = (char *)malloc(strlen(arg) + 1);
 
                     if (t-> args[arg_idx] != NULL){
@@ -322,6 +418,30 @@ int main(int argc, char *argv[]){
                 }
 
             }
+        }
+        //pipe
+        else if (strcmp(comando, "pipe") == 0){
+            Task *tasks_pipe[MAX_TASK];
+            int count = 0;
+
+            char *nome_tarefa = strtok(NULL, " \t");
+            while (nome_tarefa != NULL && count < MAX_TASK){
+                Task *t = buscar_task(nome_tarefa);
+                if (t != NULL){
+                    tasks_pipe[count++] = t;
+                }
+                else{
+                    printf("Task '%s' nao encontrada.\n", nome_tarefa);
+                }
+                nome_tarefa = strtok(NULL, " \t");
+            }
+            if (count >=2){
+                executar_pipe(tasks_pipe, count);
+            }
+            else{
+                printf("Uso incorreto ou tasks insuficientes. Sintaxe: pipe <task1> <task2> [task3 ...]\n");
+            }
+
         }
         else if(strcmp(comando, "workdir") == 0){
             char *diretorio = strtok(NULL, " \t");
