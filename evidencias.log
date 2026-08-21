@@ -269,3 +269,223 @@ exit[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda
 [?2004lexit
 
 Script done on 2026-08-19 17:07:36-03:00 [COMMAND_EXIT_CODE="0"]
+Script started on 2026-08-19 17:27:22-03:00 [TERM="xterm-256color" TTY="/dev/pts/4" COLUMNS="163" LINES="15"]
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ date
+[?2004lWed Aug 19 17:27:25 -03 2026
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ whoami
+[?2004lgabyv
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ pwd
+[?2004l/home/gabyv/vgjda2
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ make clean
+[?2004lrm -f *.o processflow *.out *.tar
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ ,ak[K[K[Kmake
+[?2004lgcc -Wall -Wextra -std=c99 -c processflow.c -o processflow.o
+gcc -Wall -Wextra -std=c99 -o processflow processflow.o
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ ./processflow
+[?2004lprocessflow> makedir /tmp
+Comando desconhecido: makedir
+processflow> workdir /tmp
+Diretorio de trabalho alterado para: /tmp
+processflow> Task teste          task test pwd
+Task 'test' cadastrada com sucesso.
+processflow> run teste
+Task 'teste' nao encontrada. 
+processflow> run test
+/tmp
+processflow> exit
+saindo do processflow... 
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ ./processfloe[Kw
+[?2004lprocessflow> eor   worddi   kdir /naoexiste
+Erro ao alterar o diretorio: No such file or directory
+processflow> take test pwd
+Comando desconhecido: take
+processflow> task test pwd
+Task 'test' cadastrada com sucesso.
+processflow> pwd
+Comando desconhecido: pwd
+processflow> run test
+/home/gabyv/vgjda2
+processflow> exit
+saindo do processflow... 
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [K]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [K]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [K]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [K]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [K]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [K]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [K]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [K]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [K]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [K]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [K]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [K]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [K]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [K]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [K]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ git add .
+[?2004l[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ git commit -m ""a"d"i"c"i"o"n"a"n"d"o" "o" "s"i"s"m"[1P"s"[1P"t"e"m"a" "o"e"[1P"[1P"w"o"r"k"d"i"r"[C
+[?2004l[main 8286b95] adicionando o sistema workdir
+ 2 files changed, 13 insertions(+)
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ git push
+[?2004lEnumerating objects: 7, done.
+Counting objects:  14% (1/7)Counting objects:  28% (2/7)Counting objects:  42% (3/7)Counting objects:  57% (4/7)Counting objects:  71% (5/7)Counting objects:  85% (6/7)Counting objects: 100% (7/7)Counting objects: 100% (7/7), done.
+Delta compression using up to 12 threads
+Compressing objects:  25% (1/4)Compressing objects:  50% (2/4)Compressing objects:  75% (3/4)Compressing objects: 100% (4/4)Compressing objects: 100% (4/4), done.
+Writing objects:  25% (1/4)Writing objects:  50% (2/4)Writing objects:  75% (Script started on 2026-08-21 08:41:27-03:00 [TERM="xterm-256color" TTY="/dev/pts/4" COLUMNS="181" LINES="19"]
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ h[Kdate
+[?2004lFri Aug 21 08:41:33 -03 2026
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ whoami
+[?2004lgabyv
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ pwd
+[?2004l/home/gabyv/vgjda2
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [7mecho -e "banana\nmaca\nabacate\nlaranja" > entrada.txt[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cecho -e "banana\nmaca\nabacate\nlaranja" > entrada.txt
+[?2004l[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ ./processflow
+[?2004lprocessflow> task ordenar /usr/bin/sort
+Task 'ordenar' cadastrada com sucesso.
+processflow> input prd   ordenar entrada.txt
+Comando desconhecido: input
+processflow> run ordenar
+  
+^C
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ task lista [Kr /bin/ls -l
+[?2004lCommand 'task' not found, but can be installed with:
+sudo apt install taskwarrior
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ ./processflow
+[?2004lprocessflow> ^[[A^[[A^[[A            task listar /bin/ls 0 -l
+Task 'listar' cadastrada com sucesso.
+processflow> outo putlistar       lisa tar resultador .txt
+Comando desconhecido: output
+processflow> run listar
+total 112
+-rw-r--r-- 1 gabyv gabyv   312 Aug 17 17:54 Makefile
+-rw-r--r-- 1 gabyv gabyv     0 Aug 17 17:16 README.md
+-rw-r--r-- 1 gabyv gabyv    28 Aug 21 08:41 entrada.txt
+-rw-r--r-- 1 gabyv gabyv 33016 Aug 19 18:24 evidencias.log
+-rwxr-xr-x 1 gabyv gabyv 17112 Aug 19 17:27 processflow
+-rw-r--r-- 1 gabyv gabyv  8864 Aug 21 08:38 processflow.c
+-rw-r--r-- 1 gabyv gabyv  8632 Aug 19 17:27 processflow.o
+-rwxr-xr-x 1 gabyv gabyv 15952 Aug 17 17:50 shell
+-rw-r--r-- 1 gabyv gabyv   165 Aug 19 16:12 teste_work.txt
+processflow> exit
+saindo do processflow... 
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [7mgcc -Wall processflow.c -o processflow[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cgcc -Wall processflow.c -o processflow
+[?2004l[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [7m./processflow[27m./processflow
+[?2004lprocessflow> task ordenar /usr/bin/sort
+input ordenar entrada.txt
+run ordenarTask 'ordenar' cadastrada com sucesso.
+processflow> processflow> task ordenar /usr  /bin/sort
+Task 'ordenartask' nao encontrada.
+processflow> task ordenar /usr/bin/sro  ort
+Task 'ordenar' cadastrada com sucesso.
+processflow> inou  put ordenar entrada/ .txt
+processflow> run ordenar
+^C
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ task listat [K[Kr /bin/ls/[K -l
+[?2004lCommand 'task' not found, but can be installed with:
+sudo apt install taskwarrior
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ ./processflow
+[?2004lprocessflow> ^[[A^[[A^[[A            ^[[1;2A^[[1;2A              task listar /bin/ls -l
+Task 'listar' cadastrada com sucesso.
+processflow> outout   put listar /bin/ls         resuktado     ltado.txt
+processflow> run lits  star
+total 116
+-rw-r--r-- 1 gabyv gabyv   312 Aug 17 17:54 Makefile
+-rw-r--r-- 1 gabyv gabyv     0 Aug 17 17:16 README.md
+-rw-r--r-- 1 gabyv gabyv    28 Aug 21 08:41 entrada.txt
+-rw-r--r-- 1 gabyv gabyv 33016 Aug 19 18:24 evidencias.log
+-rwxr-xr-x 1 gabyv gabyv 21336 Aug 21 08:47 processflow
+-rw-r--r-- 1 gabyv gabyv  8864 Aug 21 08:38 processflow.c
+-rw-r--r-- 1 gabyv gabyv  8632 Aug 19 17:27 processflow.o
+-rwxr-xr-x 1 gabyv gabyv 15952 Aug 17 17:50 shell
+-rw-r--r-- 1 gabyv gabyv   165 Aug 19 16:12 teste_work.txt
+processflow> esi  xit
+saindo do processflow... 
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ exit
+[?2004lexit
+
+Script done on 2026-08-21 08:52:20-03:00 [COMMAND_EXIT_CODE="0"]
+Script started on 2026-08-21 09:50:11-03:00 [TERM="xterm-256color" TTY="/dev/pts/4" COLUMNS="210" LINES="16"]
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ date
+[?2004lFri Aug 21 09:50:14 -03 2026
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ whoami
+[?2004lgabyv
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ pwd
+[?2004l/home/gabyv/vgjda2
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [K]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ rm -f resultadp[Ko.txt entrada.txt
+[?2004l[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ ex[Kcho -e ""b"a"n"a"n"a"\","[1P"n"m"a"c"a"\"n"a"b"a"c"a"t"e"\"n"l"a"r"a"n"j"a"[C > entrada.txt
+[?2004l[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ gcc -Wall processflow.c -0 [K[Ko processflow
+[?2004l[01m[Kprocessflow.c:[m[K In function ‘[01m[Kexecutar_task[m[K’:
+[01m[Kprocessflow.c:70:32:[m[K [01;35m[Kwarning: [m[Kthe comparison will always evaluate as ‘[01m[Ktrue[m[K’ for the address of ‘[01m[Karquivo_saida[m[K’ will never be NULL [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc-15.2.0/gcc/Warning-Options.html#index-Waddress-Waddress]8;;[m[K]
+   70 |         if (t -> arquivo_saida [01;35m[K!=[m[K '\0'){
+      |                                [01;35m[K^~[m[K
+[01m[Kprocessflow.c:17:10:[m[K [01;36m[Knote: [m[K‘[01m[Karquivo_saida[m[K’ declared here
+   17 |     char [01;36m[Karquivo_saida[m[K[MAX_STR];
+      |          [01;36m[K^~~~~~~~~~~~~[m[K
+[01m[Kprocessflow.c:70:32:[m[K [01;35m[Kwarning: [m[Kcomparison between pointer and zero character constant [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc-15.2.0/gcc/Warning-Options.html#index-Wno-pointer-compare-Wpointer-compare]8;;[m[K]
+   70 |         if (t -> arquivo_saida [01;35m[K!=[m[K '\0'){
+      |                                [01;35m[K^~[m[K
+[01m[Kprocessflow.c:70:13:[m[K [01;36m[Knote: [m[Kdid you mean to dereference the pointer?
+   70 |         if ([01;36m[Kt[m[K -> arquivo_saida != '\0'){
+      |             [01;36m[K^[m[K
+[01m[Kprocessflow.c:[m[K In function ‘[01m[Kmain[m[K’:
+[01m[Kprocessflow.c:213:24:[m[K [01;31m[Kerror: [m[Kinitialization of ‘[01m[K[01;32m[Kchar *[m[K[m[K’ from incompatible pointer type ‘[01m[K[01;34m[KTask *[m[K[m[K’ [[01;31m[K]8;;https://gcc.gnu.org/onlinedocs/gcc-15.2.0/gcc/Warning-Options.html#index-Wincompatible-pointer-types-Wincompatible-pointer-types]8;;[m[K]
+  213 |             char *t  = [01;31m[Kbuscar_task[m[K(nome_t);
+      |                        [01;31m[K^~~~~~~~~~~[m[K
+[01m[Kprocessflow.c:215:22:[m[K [01;31m[Kerror: [m[K‘[01m[Karq[m[K’ undeclared (first use in this function)
+  215 |             if (t && [01;31m[Karq[m[K){
+      |                      [01;31m[K^~~[m[K
+[01m[Kprocessflow.c:215:22:[m[K [01;36m[Knote: [m[Keach undeclared identifier is reported only once for each function it appears in
+[01m[Kprocessflow.c:216:25:[m[K [01;31m[Kerror: [m[Krequest for member ‘[01m[Karquivo_saida[m[K’ in something not a structure or union
+  216 |                 strcpy(t[01;31m[K->[m[Karquivo_saida, arq);
+      |                         [01;31m[K^~[m[K
+[01m[Kprocessflow.c:217:18:[m[K [01;31m[Kerror: [m[Krequest for member ‘[01m[Kappend[m[K’ in something not a structure or union
+  217 |                 t[01;31m[K->[m[Kappend = 0;
+      |                  [01;31m[K^~[m[K
+[01m[Kprocessflow.c:226:19:[m[K [01;31m[Kerror: [m[Kconflicting types for ‘[01m[Kt[m[K’; have ‘[01m[KTask *[m[K’
+  226 |             Task *[01;31m[Kt[m[K = buscar_task(nome_t);
+      |                   [01;31m[K^[m[K
+[01m[Kprocessflow.c:225:19:[m[K [01;36m[Knote: [m[Kprevious definition of ‘[01m[Kt[m[K’ with type ‘[01m[Kchar *[m[K’
+  225 |             char *[01;36m[Kt[m[K =  strtok(NULL, " \t");
+      |                   [01;36m[K^[m[K
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ gcc - [KWall processflow [K.c -0[Ko processflow
+[?2004l[01m[Kprocessflow.c:[m[K In function ‘[01m[Kmain[m[K’:
+[01m[Kprocessflow.c:214:24:[m[K [01;31m[Kerror: [m[Kinitialization of ‘[01m[K[01;32m[Kchar *[m[K[m[K’ from incompatible pointer type ‘[01m[K[01;34m[KTask *[m[K[m[K’ [[01;31m[K]8;;https://gcc.gnu.org/onlinedocs/gcc-15.2.0/gcc/Warning-Options.html#index-Wincompatible-pointer-types-Wincompatible-pointer-types]8;;[m[K]
+  214 |             char *t  = [01;31m[Kbuscar_task[m[K(nome_t);
+      |                        [01;31m[K^~~~~~~~~~~[m[K
+[01m[Kprocessflow.c:217:25:[m[K [01;31m[Kerror: [m[Krequest for member ‘[01m[Karquivo_saida[m[K’ in something not a structure or union
+  217 |                 strcpy(t[01;31m[K->[m[Karquivo_saida, arq);
+      |                         [01;31m[K^~[m[K
+[01m[Kprocessflow.c:218:18:[m[K [01;31m[Kerror: [m[Krequest for member ‘[01m[Kappend[m[K’ in something not a structure or union
+  218 |                 t[01;31m[K->[m[Kappend = 0;
+      |                  [01;31m[K^~[m[K
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [7mgcc -Wall -Wextra main.c -o processflow[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cgcc -Wall -Wextra main.c -o processflow
+[?2004l[01m[Kcc1:[m[K [01;31m[Kfatal error: [m[Kmain.c: No such file or directory
+compilation terminated.
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ gcc -Wall -Wextra main.c -o processflow[1Pprocessflow[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C
+[?2004l[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ ./processflow
+[?2004lprocessflow> ^[[B^[[B        task t_echo echo "Linha 1: Ola ProcessFlow"
+Task 't_echo' cadastrada com sucesso.
+processflow> task t_echo2 echo "Linha 2: Testando Redirecionamento"
+Task 't_echo2' cadastrada com sucesso.
+processflow> task t_ls ls -la
+Task 't_ls' cadastrada com sucesso.
+processflow> task t_sleep sleep 2
+Task 't_sleep' cadastrada com sucesso.
+processflow> out  put t_echo saida.txt
+processflow> run t_echo
+processflow> append t- _echo2 saida.txt
+processflow> runt  t_echo2
+processflow> task t_cat cat
+Task 't_cat' cadastrada com sucesso.
+processflow> input t_cat saida.txt
+processflow> run t_cat
+"Linha 1: Ola ProcessFlow"
+"Linha 2: Testando Redirecionamento"
+processflow> seq t_echo t_ls
+total 144
+drwxr-xr-x 3 gabyv gabyv  4096 Aug 21 10:51 .
+drwxr-x--- 8 gabyv gabyv  4096 Aug 19 18:24 ..
+drwxr-xr-x 7 gabyv gabyv  4096 Aug 19 18:24 .git
+-rw-r--r-- 1 gabyv gabyv    54 Aug 17 17:09 .gitignore
+-rw-r--r-- 1 gabyv gabyv   312 Aug 17 17:54 Makefile
+-rw-r--r-- 1 gabyv gabyv     0 Aug 17 17:16 README.md
+-rw-r--r-- 1 gabyv gabyv    28 Aug 21 09:52 entrada.txt
+-rw-r--r-- 1 gabyv gabyv 41482 Aug 21 09:52 evidencias.log
+-rwxr-xr-x 1 gabyv gabyv 21416 Aug 21 10:50 processflow
+-rw-r--r-- 1 gabyv gabyv 10268 Aug 21 10:43 processflow.c
+-rw-r--r-- 1 gabyv gabyv  8632 Aug 19 17:27 processflow.o
+-rw-r--r-- 1 gabyv gabyv    27 Aug 21 10:53 saida.txt
+-rwxr-xr-x 1 gabyv gabyv 15952 Aug 17 17:50 shell
+-rw-r--r-- 1 gabyv gabyv   165 Aug 19 16:12 teste_work.txt
+processflow> par t_sleep t_echo
+processflow> exit
+saindo do processflow... 
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ exit
+[?2004lexit
+
+Script done on 2026-08-21 10:54:32-03:00 [COMMAND_EXIT_CODE="0"]

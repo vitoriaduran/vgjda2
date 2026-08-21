@@ -11,7 +11,7 @@
 
 typedef struct{
     char nome[MAX_STR];
-    char progama[MAX_STR];
+    char programa[MAX_STR];
     char *args[MAX_ARGS];
     char arquivo_entrada[MAX_STR];
     char arquivo_saida[MAX_STR];
@@ -45,7 +45,62 @@ Task* buscar_task(const char *nome){
     }
     return NULL;
 }
+//funcao para limpar memoria alocada para os argumentis das tasks
+void limpar_memoria_tasks(){
+    for (int i = 0; i < total_tarefas; i++){
+        for (int j = 0; tarefas[i].args[j] != NULL; j++){
+            free(tarefas[i].args[j]);
+            tarefas[i].args[j] = NULL;
+        }
+    }
+}
 
+// Funçao auxiliar  para exectar a task aplicando os redirecionamentos no filho
+pid_t executar_task(Task *t){
+    pid_t pid =  fork();
+    if (pid < 0 ){
+        perror ("Erro no fork");
+        return -1;
+    }
+
+    //processo filho
+    if (pid == 0){
+        if (t->arquivo_entrada[0] !=  '\0'){
+            int fd_in = open(t->arquivo_entrada, O_RDONLY);
+            if (fd_in < 0){
+                perror("Erro ao abrir arquivo de entrada");
+                exit (EXIT_FAILURE);
+            }
+            dup2(fd_in, STDIN_FILENO); //redireciona stdin para o arquivo
+            close (fd_in);
+        }
+
+        if (t -> arquivo_saida[0] != '\0'){
+            int fd_out;
+            if (t -> append){
+                //abre para escrita, se nao existir e anexa ao final
+                fd_out = open(t->arquivo_saida, O_WRONLY | O_CREAT | O_APPEND, 0644);
+
+            }
+            else{
+                //abre para escrita, cria se nao existir e limpa/sobrescreve o conteudo
+                fd_out = open (t->arquivo_saida, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+
+            }
+            if (fd_out < 0){
+                perror("Erro ao abrir o arquivo de saida");
+                exit(EXIT_FAILURE);
+            }
+            dup2(fd_out, STDOUT_FILENO);
+            close(fd_out);
+        }
+        execvp(t->programa, t->args);
+        perror("Erro ao executar o comando");
+        exit (EXIT_FAILURE);
+    }
+    return pid; //retorna o pid para o processo pai
+
+}
 int main(int argc, char *argv[]){
     FILE *entrada =  stdin;
     int modo_interativo = 1;
@@ -102,34 +157,37 @@ int main(int argc, char *argv[]){
             break;
         }
 
-        char *comando = strtok(linha, " ");
+        char *comando = strtok(linha, " \t");
         if (comando == NULL) continue;
 
         // trata o cadastro
         if (strcmp(comando, "task") == 0){
-            char *nome = strtok(NULL, " ");
-            char *progama = strtok(NULL, " ");
+            char *nome = strtok(NULL, " \t");
+            char *programa = strtok(NULL, " \t");
             
             // verifica se informou o nome e o programa
-            if(nome && progama){
+            if(nome && programa){
                 Task *t = &tarefas[total_tarefas];
                 strcpy(t->nome, nome);
-                strcpy(t->progama, progama);
+                strcpy(t->programa, programa);
 
                 // le argumentos adicionais
-                t->args[0] = (char *)malloc(strlen(progama) + 1);
-                strcpy(t->args[0], progama);
+                t->args[0] = (char *)malloc(strlen(programa) + 1);
+                strcpy(t->args[0], programa);
 
                 int arg_idx = 1;
-                char *arg = strtok(NULL, " ");
+                char *arg = strtok(NULL, " \t");
 
                 //le os argumentos ate o final
                 while (arg != NULL && arg_idx < MAX_ARGS - 1){
                     t->args[arg_idx] = (char *)malloc(strlen(arg) + 1);
-                    strcpy(t->args[arg_idx], arg);
+
+                    if (t-> args[arg_idx] != NULL){
+                        strcpy(t->args[arg_idx], arg);
+                    }
 
                     arg_idx++;
-                    arg = strtok(NULL, " ");
+                    arg = strtok(NULL, " \t");
                 }
                 t->args[arg_idx] = NULL;
 
@@ -148,36 +206,70 @@ int main(int argc, char *argv[]){
 
             continue;
         }
+
+        //REDIRECIONAMENTO: input, output e append
+        else if (strcmp(comando, "input") == 0){
+            char *nome_t = strtok(NULL, " \t");
+            char *arq = strtok(NULL, " \t");
+            Task *t = buscar_task(nome_t);
+
+            if (t && arq){
+                strcpy(t->arquivo_entrada, arq);
+            }else{
+                printf("Uso incorreto. Sintaxe: input <task> <arquivo>\n");
+            }
+        }
+        else if (strcmp(comando, "output") == 0){
+            char *nome_t = strtok(NULL, " \t");
+            char *arq = strtok (NULL, " \t");
+            Task *t  = buscar_task(nome_t);
+
+            if (t && arq){
+                strcpy(t->arquivo_saida, arq);
+                t->append = 0;
+            }
+            else{
+                printf("Uso incorreto. Sintaxe: output <task> <arquivo>\n");
+            }
+        }
+        else if(strcmp(comando, "append") == 0){
+            char *nome_t = strtok(NULL, " \t");
+            char *arq =  strtok(NULL, " \t");
+            Task *t = buscar_task(nome_t);
+
+            if (t && arq){
+                strcpy(t->arquivo_saida, arq);
+                t->append = 1;
+            }
+            else{
+                printf("Uso incorreto. Sintaxe: append <task> <arquivo>\n");
+            }
+        }
+
+        //run: execucao simples
         else if(strcmp(comando, "run") == 0){
-            char *nome_tarefa = strtok(NULL, " ");
+            char *nome_tarefa = strtok(NULL, " \t");
             if (nome_tarefa){
                 Task *t = buscar_task(nome_tarefa);
+
                 if (t != NULL){
-                    pid_t pid = fork();
-                    if (pid == 0){
-                        // processo filho executa o programa
-                        execvp(t->progama, t->args);
-                        perror("Erro ao executar o comando\n");
-                        exit(EXIT_FAILURE);
-                    }
-                    else if (pid > 0){
+                    pid_t pid = executar_task(t);
+            
+                    if (pid > 0){
                         // processo pai espera o filho terminar
                         int status;
                         waitpid(pid, &status, 0);
                     }
-                    else{
-                        perror("Erro no fork");
+                    } else {
+                        printf("Task '%s' nao encontrada. \n", nome_tarefa);
                     }
-                } else {
-                    printf("Task '%s' nao encontrada. \n", nome_tarefa);
-                }
             } else {
                 printf("Uso incorreto. Sintaxe: run <nome_da_task>\n");
             }
         } 
         //execuçao sequencial
         else if (strcmp(comando, "seq") == 0){
-            char *nome_tarefa = strtok(NULL, " ");
+            char *nome_tarefa = strtok(NULL, " \t");
             if (!nome_tarefa){
                 printf("Uso incorreto. Sintaxe: seq <task1> [task2 ...]\n");
             }
@@ -185,33 +277,25 @@ int main(int argc, char *argv[]){
                 while(nome_tarefa != NULL){
                     Task *t = buscar_task(nome_tarefa);
                     if (t != NULL){
-                        pid_t pid = fork();
-                        if (pid == 0){
-                            execvp(t->progama, t->args);
-                            perror("Erro no execpv");
-                            exit(EXIT_FAILURE);
-                        }
-                        else if(pid > 0){
+                        pid_t pid = executar_task(t);
+                        if(pid > 0){
                             int status;
                             waitpid(pid, &status, 0);
-                        }
-                        else{
-                            perror("Erro no fork");
                         }
                     }
                     else{
                         printf("Task '%s' nao encontrada.\n",  nome_tarefa);
 
                     }
-                    nome_tarefa =  strtok(NULL, " ");
+                    nome_tarefa =  strtok(NULL, " \t");
                 }
             }
         }
         //paralelo
         else if (strcmp(comando, "par") == 0){
-            char *nome_tarefa =  strtok(NULL, " ");
+            char *nome_tarefa =  strtok(NULL, " \t");
             if (!nome_tarefa){
-                printf("Uso incorreto. Sintaxe: seq <task1> [task2 ...]\n");
+                printf("Uso incorreto. Sintaxe: par <task1> [task2 ...]\n");
             }
             else{
                 pid_t pids[MAX_TASK];
@@ -220,26 +304,16 @@ int main(int argc, char *argv[]){
                     Task *t = buscar_task(nome_tarefa);
                     if (t != NULL){
                 
-                        pid_t pid = fork();
-                        if (pid == 0){
-                            execvp(t->progama, t->args);
-                            perror("Erro no execpv");
-                            exit(EXIT_FAILURE);
-                        }
-                        else if (pid > 0){
+                        pid_t pid = executar_task(t);
+                        if (pid > 0){
 
                             pids[total_pids++] = pid;
                         }
-                        else{
-                            perror("Erro no fork");
-                        }
-                    
-                    
                     }
                     else{
                         printf("Task '%s' nao encontrada.\n", nome_tarefa);
                     }
-                    nome_tarefa = strtok(NULL, " ");
+                    nome_tarefa = strtok(NULL, " \t");
                 }
                 //pai roda esse loop para guardar a finalizaçao de cada um
                 for (int i = 0; i < total_pids; i ++){
@@ -250,7 +324,7 @@ int main(int argc, char *argv[]){
             }
         }
         else if(strcmp(comando, "workdir") == 0){
-            char *diretorio = strtok(NULL, " ");
+            char *diretorio = strtok(NULL, " \t");
             if (diretorio == NULL){
                 printf("Uso incorreto. Sintaxe: workdir <diretorio>\n");
             }
@@ -265,6 +339,7 @@ int main(int argc, char *argv[]){
             printf("Comando desconhecido: %s\n", comando);
         }
     }
+    limpar_memoria_tasks();
     if (!modo_interativo){
         fclose(entrada);
     }
