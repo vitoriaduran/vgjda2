@@ -607,3 +607,361 @@ exit[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda
 [?2004lexit
 
 Script done on 2026-08-22 07:57:00-03:00 [COMMAND_EXIT_CODE="0"]
+Script started on 2026-08-22 09:49:07-03:00 [TERM="xterm-256color" TTY="/dev/pts/4" COLUMNS="206" LINES="7"]
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ date
+[?2004lSat Aug 22 09:49:10 -03 2026
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ whoami
+[?2004lgabyv
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ pwd
+[?2004l/home/gabyv/vgjda2
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ pwdwhoami[2Pdateexit[24@./processflow teste_work.tx[C[Kpwd[Kwhoami[2Pdategit pushcommit -m "ajustando execucao de tarefas com run (sequencial, paralelo e pipe)"[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cadd .[K[1Ppushcommit -m "adicionando o sistema de Pipe"[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cadd .[Kscript -a evidencias.log[15Pgit add .commit -m "adicionando o sistema de Pipe"[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cpush[Kadd .commit -m "ajustando execucao de tarefas com run (sequencial, paralelo e pipe)"[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cpush[K[4Pdatewhoami[3Ppwd./processflow teste_work.txt[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cexit[K[K[K[K[Ktask a [K[Ka /binencn[1Pn[1Pn[1Pn[1Pn[C[Kbin/echo primeira
+[?2004lCommand 'task' not found, but can be installed with:
+sudo apt install taskwarrior
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ ta[K[K./processflow
+[?2004lprocessflow> ^[[A^[[A        task a /bin/echo primeira
+Task 'a' cadastrada com sucesso.
+processflow> task b/  bin   /bin/echo segunda
+Task 'b' cadastrada com sucesso.
+processflow> task a   /bin^[[D     n/echo/ re       terceira
+Aviso: Task 'a' ja existia e foi sobrescrita.
+Task 'a' cadastrada com sucesso.
+processflow> run a
+terceira
+processflow> run b
+segunda
+processflow> exit
+saindo do processflow... 
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ exit
+[?2004lexit
+
+Script done on 2026-08-22 09:51:07-03:00 [COMMAND_EXIT_CODE="0"]
+Script started on 2026-08-22 09:59:48-03:00 [TERM="xterm-256color" TTY="/dev/pts/4" COLUMNS="206" LINES="32"]
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ p[Ka[Kdate
+[?2004lSat Aug 22 09:59:52 -03 2026
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ whi[Koami
+[?2004lgabyv
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ pwd
+[?2004l/home/gabyv/vgjda2
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ make clen[Kan
+[?2004lrm -f *.o processflow *.out *.tar
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ make
+[?2004lgcc -Wall -Wextra -std=c99 -c processflow.c -o processflow.o
+gcc -Wall -Wextra -std=c99 -o processflow processflow.o
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ /[K./processflow
+[?2004lprocessflow> task t_echo /bin/echo "hello world" "teste com espaco"
+Task 't_echo' cadastrada com sucesso.
+processflow> run t_echo
+hello world teste com espaco
+processflow> run_t     ecit    exit
+saindo do processflow... 
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ exit
+[?2004lexit
+
+Script done on 2026-08-22 10:10:01-03:00 [COMMAND_EXIT_CODE="0"]
+Script started on 2026-08-22 10:10:05-03:00 [TERM="xterm-256color" TTY="/dev/pts/4" COLUMNS="206" LINES="32"]
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ date
+[?2004lSat Aug 22 10:10:10 -03 2026
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ who a[K[K[Ka[Koami
+[?2004lgabyv
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ pwd
+[?2004l/home/gabyv/vgjda2
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ ./processflow
+[?2004lprocessflow> task t_erro /bin/ls /diretorio_que_nao_existe
+Task 't_erro' cadastrada com sucesso.
+processflow> start t_erro
+[1] 34523
+processflow> ls: cannot access '/diretorio_que_nao_existe': No such file or directory
+jobs    
+processflow> jobs
+Erro: Job [1] 't_erro' encerrou com codigo de erro 2
+[1] PID 34523	Done	t_erro
+processflow> d exit
+saindo do processflow... 
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ explorer.exe .
+[?2004l[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [7mtar -xvf testes.tar[27mtar -xvf testes.tar
+[?2004ltar: This does not look like a tar archive
+tar: Skipping to next header
+tar: Exiting with failure status due to previous errors
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [7mfile testes.tar[27mfile testes.tar
+[?2004ltestes.tar: Zip archive data, made by v2.0 UNIX, extract using at least v2.0, last modified Aug 21 2026 09:10:20, uncompressed size 0, method=store
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [7munzip testes.tar[27munzip testes.tar
+[?2004lCommand 'unzip' not found, but can be installed with:
+sudo apt install unzip
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [7msudo apt update && sudo apt install unzip[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo apt update && sudo apt install unzip
+[?2004l[sudo: authenticate] Password: ************            
+sudo: Authentication failed, try again.
+[sudo: authenticate] Password: ***********           
+sudo: Authentication failed, try again.
+[sudo: authenticate] Password: 
+
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [7mpython3 -m zipfile -e testes.tar .[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cpython3 -m zipfile -e testes.tar .
+[?2004l[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [7mls -la[27mls -la
+[?2004ltotal 208
+drwxr-xr-x 7 gabyv gabyv  4096 Aug 22 11:47 [0m[01;34m.[0m
+drwxr-x--- 8 gabyv gabyv  4096 Aug 22 08:16 [01;34m..[0m
+drwxr-xr-x 7 gabyv gabyv  4096 Aug 22 08:16 [01;34m.git[0m
+-rw-r--r-- 1 gabyv gabyv    54 Aug 17 17:09 .gitignore
+-rw-r--r-- 1 gabyv gabyv   312 Aug 17 17:54 Makefile
+-rw-r--r-- 1 gabyv gabyv     0 Aug 17 17:16 README.md
+drwxr-xr-x 5 gabyv gabyv  4096 Aug 22 11:47 [01;34m__MACOSX[0m
+-rw-r--r-- 1 gabyv gabyv    28 Aug 21 09:52 entrada.txt
+-rw-r--r-- 1 gabyv gabyv 54849 Aug 22 10:10 evidencias.log
+-rwxr-xr-x 1 gabyv gabyv 25816 Aug 22 10:00 [01;32mprocessflow[0m
+-rw-r--r-- 1 gabyv gabyv 21970 Aug 22 09:46 processflow.c
+-rw-r--r-- 1 gabyv gabyv 20232 Aug 22 10:00 processflow.o
+-rw-r--r-- 1 gabyv gabyv    27 Aug 21 10:54 saida.txt
+-rwxr-xr-x 1 gabyv gabyv 15952 Aug 17 17:50 [01;32mshell[0m
+drwxr-xr-x 2 gabyv gabyv  4096 Aug 22 11:47 [01;34mteste1[0m
+drwxr-xr-x 2 gabyv gabyv  4096 Aug 22 11:47 [01;34mteste2[0m
+drwxr-xr-x 2 gabyv gabyv  4096 Aug 22 11:47 [01;34mteste3[0m
+-rw-r--r-- 1 gabyv gabyv    46 Aug 22 07:55 teste_work.txt
+-rw-r--r-- 1 gabyv gabyv  4794 Aug 22 11:35 [01;31mtestes.tar[0m
+-rw-r--r-- 1 gabyv gabyv    25 Aug 22 11:43 testes.tar:Zone.Identifier
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgaScript started on 2026-08-22 11:48:25-03:00 [TERM="xterm-256color" TTY="/dev/pts/5" COLUMNS="206" LINES="32"]
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ date
+[?2004lSat Aug 22 11:48:29 -03 2026
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ whoami
+[?2004lgabyv
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ da[K[Kpwd
+[?2004l/home/gabyv/vgjda2
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ make clean[[K
+[?2004lrm -f *.o processflow *.out *.tar
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ make
+[?2004lgcc -Wall -Wextra -std=c99 -c processflow.c -o processflow.o
+gcc -Wall -Wextra -std=c99 -o processflow processflow.o
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [7m./processflow < teste1/teste1-entrada.txt[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C./processflow < teste1/teste1-entrada.txt
+[?2004lprocessflow> Task 't1' cadastrada com sucesso.
+processflow> Task 't2' cadastrada com sucesso.
+processflow> primeiro
+segundo
+processflow> saindo do processflow... 
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [7m./processflow < teste2/teste2-entrada.txt[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C./processflow < teste2/teste2-entrada.txt
+[?2004lprocessflow> Task 'gerar' cadastrada com sucesso.
+processflow> Task 'ordenar' cadastrada com sucesso.
+processflow> Task 'copiar' cadastrada com sucesso.
+processflow> abacaxi
+banana
+maca
+processflow> saindo do processflow... 
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [7m./processflow teste3/teste3-entrada.tx[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C./processflow teste3/teste3-entrada.tx
+[?2004lErro ao abrir o arquivo workflow: No such file or directory
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [7m./processflow teste3/teste3-entrada.txt[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C./processflow teste3/teste3-entrada.txt
+[?2004ltask escrever /bin/echo linha-um
+output escrever saida.txt
+run escrever
+task adicionar /bin/echo linha-dois
+append adicionar saida.txt
+run adicionar
+task mostrar /bin/cat
+input mostrar saida.txt
+run mostrar
+linha-um
+linha-dois
+exit[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ exit
+[?2004lexit
+
+Script done on 2026-08-22 11:51:18-03:00 [COMMAND_EXIT_CODE="0"]
+byv@Vitria[00m:[01;34m~/vgjda2[00m$ [7mls -la teste1 teste2 teste3[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cls -la teste1 teste2 teste3
+[?2004lteste1:
+total 16
+drwxr-xr-x 2 gabyv gabyv 4096 Aug 22 11:47 [0m[01;34m.[0m
+drwxr-xr-x 7 gabyv gabyv 4096 Aug 22 11:47 [01;34m..[0m
+-rw-r--r-- 1 gabyv gabyv   78 Aug 22 11:47 teste1-entrada.txt
+-rw-r--r-- 1 gabyv gabyv   16 Aug 22 11:47 teste1-saida.txt
+
+teste2:
+total 16
+drwxr-xr-x 2 gabyv gabyv 4096 Aug 22 11:47 [01;34m.[0m
+drwxr-xr-x 7 gabyv gabyv 4096 Aug 22 11:47 [01;34m..[0m
+-rw-r--r-- 1 gabyv gabyv  134 Aug 22 11:47 teste2-entrada.txt
+-rw-r--r-- 1 gabyv gabyv   19 Aug 22 11:47 teste2-saida.txt
+
+teste3:
+total 16
+drwxr-xr-x 2 gabyv gabyv 4096 Aug 22 11:47 [01;34m.[0m
+drwxr-xr-x 7 gabyv gabyv 4096 Aug 22 11:47 [01;34m..[0m
+-rw-r--r-- 1 gabyv gabyv  211 Aug 22 11:47 teste3-entrada.txt
+-rw-r--r-- 1 gabyv gabyv  231 Aug 22 11:47 teste3-saida.txt
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [7mscript -a evidencias.log[27mscript -a evidencias.log
+[?2004lScript started, output log file is 'evidencias.log'.
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ date
+[?2004lSat Aug 22 11:48:29 -03 2026
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ whoami
+[?2004lgabyv
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ da[K[Kpwd
+[?2004l/home/gabyv/vgjda2
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ make clean[[K
+[?2004lrm -f *.o processflow *.out *.tar
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ make
+[?2004lgcc -Wall -Wextra -std=c99 -c processflow.c -o processflow.o
+gcc -Wall -Wextra -std=c99 -o processflow processflow.o
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [7m./processflow < teste1/teste1-entrada.txt[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C./processflow < teste1/teste1-entrada.txt
+[?2004lprocessflow> Task 't1' cadastrada com sucesso.
+processflow> Task 't2' cadastrada com sucesso.
+processflow> primeiro
+segundo
+processflow> saindo do processflow... 
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [7m./processflow < teste2/teste2-entrada.txt[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C./processflow < teste2/teste2-entrada.txt
+[?2004lprocessflow> Task 'gerar' cadastrada com sucesso.
+processflow> Task 'ordenar' cadastrada com sucesso.
+processflow> Task 'copiar' cadastrada com sucesso.
+processflow> abacaxi
+banana
+maca
+processflow> saindo do processflow... 
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [7m./processflow teste3/teste3-entrada.tx[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C./processflow teste3/teste3-entrada.tx
+[?2004lErro ao abrir o arquivo workflow: No such file or directory
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [7m./processflow teste3/teste3-entrada.txt[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C./processflow teste3/teste3-entrada.txt
+[?2004ltask escrever /bin/echo linha-um
+output escrever saida.txt
+run escrever
+task adicionar /bin/echo linha-dois
+append adicionar saida.txt
+run adicionar
+task mostrar /bin/cat
+input mostrar saida.txt
+run mostrar
+linha-um
+linha-dois
+exit[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ exit
+[?2004lexit
+Script done.
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [K]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [K]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [K]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [KScript started on 2026-08-22 12:15:53-03:00 [TERM="xterm-256color" TTY="/dev/pts/5" COLUMNS="206" LINES="48"]
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ pwd[K[K[Kdt[Kate
+[?2004lSat Aug 22 12:16:00 -03 2026
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ h[Kwhoami
+[?2004lgabyv
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ pwd
+[?2004l/home/gabyv/vgjda2
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [7mcat teste1/teste1-entrada.txt[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccat teste1/teste1-entrada.txt
+[?2004ltask t1 /bin/echo primeiro
+task t2 /bin/echo segundo
+run sequential t1 t2
+exit[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [7m./processflow < teste1/teste1-entrada.txt[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C./processflow < teste1/teste1-entrada.txt
+[?2004lprocessflow> Task 't1' cadastrada com sucesso.
+processflow> Task 't2' cadastrada com sucesso.
+processflow> primeiro
+segundo
+processflow> saindo do processflow... 
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [7mcat teste2/teste2-entrada.txt[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccat teste2/teste2-entrada.txt
+[?2004ltask gerar /usr/bin/printf banana\nabacaxi\nmaca\n
+task ordenar /usr/bin/sort
+task copiar /bin/cat
+run pipe gerar ordenar copiar
+exit
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [7m./processflow < teste2/teste2-entrada.txt[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C./processflow < teste2/teste2-entrada.txt
+[?2004lprocessflow> Task 'gerar' cadastrada com sucesso.
+processflow> Task 'ordenar' cadastrada com sucesso.
+processflow> Task 'copiar' cadastrada com sucesso.
+processflow> abacaxi
+banana
+maca
+processflow> saindo do processflow... 
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [7mcat teste3/teste3-entrada.txt[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccat teste3/teste3-entrada.txt
+[?2004ltask escrever /bin/echo linha-um
+output escrever saida.txt
+run escrever
+task adicionar /bin/echo linha-dois
+append adicionar saida.txt
+run adicionar
+task mostrar /bin/cat
+input mostrar saida.txt
+run mostrar
+exit[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [7mcat teste3/teste3-saida.txt[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccat teste3/teste3-saida.txt
+[?2004ltask escrever /bin/echo linha-um
+output escrever saida.txt
+run escrever
+task adicionar /bin/echo linha-dois
+append adicionar saida.txt
+run adicionar
+task mostrar /bin/cat
+input mostrar saida.txt
+run mostrar
+linha-um
+linha-dois
+exit[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [7m./processflow teste3/teste3-entrada.txt[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C./processflow teste3/teste3-entrada.txt
+[?2004ltask escrever /bin/echo linha-um
+output escrever saida.txt
+run escrever
+task adicionar /bin/echo linha-dois
+append adicionar saida.txt
+run adicionar
+task mostrar /bin/cat
+input mostrar saida.txt
+run mostrar
+linha-um
+linha-dois
+exit[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ eix[K[Kxit
+[?2004lexit
+
+Script done on 2026-08-22 12:19:30-03:00 [COMMAND_EXIT_CODE="0"]
+]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [K]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [K]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [K]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [K]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [K]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ script -a evidencias.log
+[?2004lScript started, output log file is 'evidencias.log'.
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ pwd[K[K[Kdt[Kate
+[?2004lSat Aug 22 12:16:00 -03 2026
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ h[Kwhoami
+[?2004lgabyv
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ pwd
+[?2004l/home/gabyv/vgjda2
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [7mcat teste1/teste1-entrada.txt[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccat teste1/teste1-entrada.txt
+[?2004ltask t1 /bin/echo primeiro
+task t2 /bin/echo segundo
+run sequential t1 t2
+exit[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [7m./processflow < teste1/teste1-entrada.txt[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C./processflow < teste1/teste1-entrada.txt
+[?2004lprocessflow> Task 't1' cadastrada com sucesso.
+processflow> Task 't2' cadastrada com sucesso.
+processflow> primeiro
+segundo
+processflow> saindo do processflow... 
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [7mcat teste2/teste2-entrada.txt[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccat teste2/teste2-entrada.txt
+[?2004ltask gerar /usr/bin/printf banana\nabacaxi\nmaca\n
+task ordenar /usr/bin/sort
+task copiar /bin/cat
+run pipe gerar ordenar copiar
+exit
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [7m./processflow < teste2/teste2-entrada.txt[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C./processflow < teste2/teste2-entrada.txt
+[?2004lprocessflow> Task 'gerar' cadastrada com sucesso.
+processflow> Task 'ordenar' cadastrada com sucesso.
+processflow> Task 'copiar' cadastrada com sucesso.
+processflow> abacaxi
+banana
+maca
+processflow> saindo do processflow... 
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [7mcat teste3/teste3-entrada.txt[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccat teste3/teste3-entrada.txt
+[?2004ltask escrever /bin/echo linha-um
+output escrever saida.txt
+run escrever
+task adicionar /bin/echo linha-dois
+append adicionar saida.txt
+run adicionar
+task mostrar /bin/cat
+input mostrar saida.txt
+run mostrar
+exit[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [7mcat teste3/teste3-saida.txt[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccat teste3/teste3-saida.txt
+[?2004ltask escrever /bin/echo linha-um
+output escrever saida.txt
+run escrever
+task adicionar /bin/echo linha-dois
+append adicionar saida.txt
+run adicionar
+task mostrar /bin/cat
+input mostrar saida.txt
+run mostrar
+linha-um
+linha-dois
+exit[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [7m./processflow teste3/teste3-entrada.txt[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C./processflow teste3/teste3-entrada.txt
+[?2004ltask escrever /bin/echo linha-um
+output escrever saida.txt
+run escrever
+task adicionar /bin/echo linha-dois
+append adicionar saida.txt
+run adicionar
+task mostrar /bin/cat
+input mostrar saida.txt
+run mostrar
+linha-um
+linha-dois
+exit[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ eix[K[Kxit
+[?2004lexit
+Script done.
+[?

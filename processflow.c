@@ -48,14 +48,14 @@ Task* buscar_task(const char *nome){
 }
 
 // Remove aspas simples e duplas do início/fim da string
-void remover_aspas(char *str) {
-    if (str == NULL) return;
-    size_t len = strlen(str);
-    if (len >= 2 && ((str[0] == '"' && str[len - 1] == '"') || (str[0] == '\'' && str[len - 1] == '\''))) {
-        memmove(str, str + 1, len - 2);
-        str[len - 2] = '\0';
-    }
-}
+//void remover_aspas(char *str) {
+    //if (str == NULL) return;
+    //size_t len = strlen(str);
+    //if (len >= 2 && ((str[0] == '"' && str[len - 1] == '"') || (str[0] == '\'' && str[len - 1] == '\''))) {
+       // memmove(str, str + 1, len - 2);
+       // str[len - 2] = '\0';
+    //}
+//}
 
 //funcao para limpar memoria alocada para os argumentis das tasks
 void limpar_memoria_tasks(){
@@ -107,7 +107,8 @@ pid_t executar_task(Task *t){
             close(fd_out);
         }
         execvp(t->programa, t->args);
-        perror("Erro ao executar o comando");
+        fprintf(stderr, "Erro ao executar o programa '%s': ", t->programa);
+        perror("");
         exit (EXIT_FAILURE);
     }
     return pid; //retorna o pid para o processo pai
@@ -166,6 +167,11 @@ void executar_pipe(Task **tasks_pipe, int count){
                     dup2(fd_in, STDIN_FILENO); //redireciona stdin para o arquivo
                     close(fd_in);
                 }
+                else{
+                    fprintf(stderr, "Erro ao abrir entrada no pipe: ");
+                    perror("");
+                    exit(EXIT_FAILURE);
+                }
             }
             // Trata o redirecionamento opcional de arquivo de saida se o usuario fizer  
             if (tasks_pipe[i]->arquivo_saida[0] != '\0') {
@@ -175,6 +181,11 @@ void executar_pipe(Task **tasks_pipe, int count){
                 if (fd_out >= 0) { 
                     dup2(fd_out, STDOUT_FILENO); // Redireciona STDOUT para o arquivo
                     close(fd_out);
+                }
+                else{
+                    fprintf(stderr, "Erro ao abrir arquivo de saida no pipe: ");
+                    perror("");
+                    exit(EXIT_FAILURE);
                 }
             }
             execvp(tasks_pipe[i] -> programa, tasks_pipe[i]-> args);
@@ -193,6 +204,10 @@ void executar_pipe(Task **tasks_pipe, int count){
     for (int i = 0; i < count; i++){
         int status;
         waitpid(pids[i], &status, 0);
+        //reporta falha sem derrubar o shell
+        if (WIFEXITED(status) && WEXITSTATUS(status) != 0) {
+            fprintf(stderr, "Erro: Tarefa '%s' encerrou com codigo de erro %d\n", tasks_pipe[i]->nome, WEXITSTATUS(status));
+        }
     }
 
 
@@ -240,6 +255,10 @@ void listar_jobs(){
             //se for maior que zero terminou recentemente
             if (res > 0){
                 jobs[i].rodando = 0; //atualiza para o status de concluido
+                if (WIFEXITED(status) && WEXITSTATUS(status) != 0) {
+                    fprintf(stderr, "Erro: Job [%d] '%s' encerrou com codigo de erro %d\n",
+                    jobs[i].job_id, jobs[i].nome_tarefa, WEXITSTATUS(status));
+                }
             }
         }
         printf("[%d] PID %d\t%s\t%s\n", jobs[i].job_id, jobs[i].pid, jobs[i].rodando ? "Running" : "Done",jobs[i].nome_tarefa );
@@ -257,6 +276,10 @@ void executar_wait(int job_id){
             if(jobs[i].rodando){
                 int status;
                 waitpid(jobs[i].pid, &status, 0);
+                //reporta falha sem derrubar o shell
+                if (WIFEXITED(status) && WEXITSTATUS(status) != 0) {
+                    fprintf(stderr, "Erro: Tarefa '%s' encerrou com codigo de erro %d\n", jobs[i].nome_tarefa, WEXITSTATUS(status));
+                }
                 jobs[i].rodando = 0;
 
             }
@@ -311,10 +334,6 @@ int main(int argc, char *argv[]){
             continue;
         }
 
-        if (strlen(linha) == 0){ // ignora linha vazia
-            continue;
-        }
-
         // tratando o comando exit
         if (strcmp(linha, "exit") == 0){
             if (modo_interativo){
@@ -330,10 +349,26 @@ int main(int argc, char *argv[]){
         if (strcmp(comando, "task") == 0){
             char *nome = strtok(NULL, " \t");
             char *programa = strtok(NULL, " \t");
-            
+        
             // verifica se informou o nome e o programa
             if(nome && programa){
-                Task *t = &tarefas[total_tarefas];
+                Task *t = buscar_task(nome);
+                int e_nova = 0;
+                if (t!=NULL){
+                    //task existe, entao libera os argumentos antgos antes de sobrescrever
+                    for (int j = 0; t->args[j] != NULL; j++){
+                        free(t->args[j]);
+                        t->args[j] = NULL;
+                    }
+                    printf("Aviso: Task '%s' ja existia e foi sobrescrita.\n", nome);
+                }else{
+                    if (total_tarefas >= MAX_TASK) {
+                        printf("Erro: Limite maximo de tarefas atingido.\n");
+                        continue;
+                    }
+                    t = &tarefas[total_tarefas];
+                    e_nova = 1;
+                }
                 strcpy(t->nome, nome);
                 strcpy(t->programa, programa);
 
@@ -342,27 +377,50 @@ int main(int argc, char *argv[]){
                 strcpy(t->args[0], programa);
 
                 int arg_idx = 1;
-                char *arg = strtok(NULL, " \t");
+                //pega o resto da linha de uma vez(sem quebrer por espaco)
+                char *resto = strtok(NULL, "");
 
-                //le os argumentos ate o final
-                while (arg != NULL && arg_idx < MAX_ARGS - 1){
-                    remover_aspas(arg);
-                    t->args[arg_idx] = (char *)malloc(strlen(arg) + 1);
+                if (resto != NULL){
+                    char *p = resto;
+                    while (*p != '\0' && arg_idx < MAX_ARGS - 1){
+                         while (*p == ' ' || *p == '\t') p++; // pula espacos
+                                if (*p == '\0'){
+                                    break;
+                                } 
+                                char *inicio;
+                                int tamanho;
 
-                    if (t-> args[arg_idx] != NULL){
-                        strcpy(t->args[arg_idx], arg);
+                                if (*p == '"' || *p == '\''){
+                                    char aspas = *p;
+                                    p++;
+                                    inicio = p;
+                                    while (*p != '\0' && *p != aspas){
+                                        p++;
+                                    }
+                                    tamanho = p - inicio;
+                                    if (*p == aspas){
+                                        p++; // pula a aspa de fechamento
+                                    }
+                                } else {
+                                    inicio = p;
+                                    while (*p != '\0' && *p != ' ' && *p != '\t'){
+                                        p++;
+                                    }
+                                    tamanho = p - inicio;
+                                }
+
+                                t->args[arg_idx] = (char *)malloc(tamanho + 1);
+                                strncpy(t->args[arg_idx], inicio, tamanho);
+                                t->args[arg_idx][tamanho] = '\0';
+                                arg_idx++;
                     }
-
-                    arg_idx++;
-                    arg = strtok(NULL, " \t");
                 }
                 t->args[arg_idx] = NULL;
-
                 t->arquivo_entrada[0] = '\0';
                 t->arquivo_saida[0] = '\0';
                 t->append = 0;
 
-                total_tarefas++;
+                if (e_nova)total_tarefas++;
                 if (modo_interativo){
                     printf("Task '%s' cadastrada com sucesso.\n", nome);
                 }
@@ -439,6 +497,10 @@ int main(int argc, char *argv[]){
                             if (pid > 0) {
                                 int status;
                                 waitpid(pid, &status, 0);
+                                //reporta falha sem derrubar o shell
+                                if (WIFEXITED(status) && WEXITSTATUS(status) != 0) {
+                                    fprintf(stderr, "Erro: Tarefa '%s' encerrou com codigo de erro %d\n", nome_tarefa, WEXITSTATUS(status));
+                                }
                             }
                         } else {
                             printf("Erro: Task '%s' nao encontrada.\n", nome_tarefa);
@@ -472,6 +534,10 @@ int main(int argc, char *argv[]){
                     for (int i = 0; i < total_pids; i++) {
                         int status;
                         waitpid(pids[i], &status, 0);
+                        //reporta falha sem derrubar o shell
+                        if (WIFEXITED(status) && WEXITSTATUS(status) != 0) {
+                            fprintf(stderr, "Erro: Tarefa '%d' encerrou com codigo de erro %d\n", pids[i], WEXITSTATUS(status));
+                        }
                     }
                 }
             }
@@ -505,6 +571,9 @@ int main(int argc, char *argv[]){
                     if (pid > 0) {
                         int status;
                         waitpid(pid, &status, 0);
+                        if (WIFEXITED(status) && WEXITSTATUS(status) != 0) {
+                            fprintf(stderr, "Erro: Tarefa '%s' encerrou com codigo de erro %d\n", subcomando, WEXITSTATUS(status));
+                        }
                     }
                 } else {
                     printf("Erro: Task '%s' nao encontrada.\n", subcomando);
