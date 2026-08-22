@@ -24,6 +24,7 @@ typedef struct{
     int job_id;
     char nome_tarefa[MAX_STR];
     pid_t pid;
+    int rodando;
 }Job;
 
 #define MAX_TASK 100
@@ -195,6 +196,76 @@ void executar_pipe(Task **tasks_pipe, int count){
     }
 
 
+}
+
+//funcao responsavel por iniciar uma tarefa em segundo plano(backgroun)
+void executar_start(char *nome_tarefa){
+    Task *t = buscar_task(nome_tarefa);
+
+    if (t == NULL){
+        printf("Erro: Task '%s' nao encontrada.\n", nome_tarefa);
+        return;
+    }
+
+    //verifica se a lista de controle do background atingiu a capacidade maxima
+    if (total_jobs >= MAX_JOBS){
+        printf("Erro: Limite maximo de jobs atingido.\n");
+        return;
+    }
+
+    //vai criar o processo filho
+    pid_t pid = executar_task(t);
+    if (pid > 0){
+        //atribui um id unico ao job
+        jobs[total_jobs].job_id = total_jobs_id++;
+
+        //salva o pid real do processo gerado pelo SO
+        jobs[total_jobs].pid = pid;
+        strcpy(jobs[total_jobs].nome_tarefa, nome_tarefa);
+
+        jobs[total_jobs].rodando = 1; //esta rodando
+        printf("[%d] %d\n", jobs[total_jobs].job_id, pid);
+        total_jobs++;
+    }
+}
+
+//lista os processos rodando em background e atualiza o estado deles
+void listar_jobs(){
+    for (int i = 0; i < total_jobs; i++){
+        if (jobs[i].rodando){
+            int status;
+            //retorna 0 se o processo ainda esta rodando ou PID se finalizou
+            pid_t res = waitpid(jobs[i].pid, &status, WNOHANG); //WNOHANG consulta o SO sobre o estado do PID
+
+            //se for maior que zero terminou recentemente
+            if (res > 0){
+                jobs[i].rodando = 0; //atualiza para o status de concluido
+            }
+        }
+        printf("[%d] PID %d\t%s\t%s\n", jobs[i].job_id, jobs[i].pid, jobs[i].rodando ? "Running" : "Done",jobs[i].nome_tarefa );
+    }
+}
+
+//faz o shell guarda a conclusao de um job especifico
+void executar_wait(int job_id){
+    int encontrado = 0; //ve se o id foi encontrado
+    for (int i = 0; i < total_jobs; i++){
+        if (jobs[i].job_id == job_id){
+            encontrado = 1;
+
+            //se ainda estiver rodando
+            if(jobs[i].rodando){
+                int status;
+                waitpid(jobs[i].pid, &status, 0);
+                jobs[i].rodando = 0;
+
+            }
+            break;
+        }
+    }
+    if (!encontrado){
+        printf("Erro: Job [%d] nao encontrado.\n", job_id);
+    }
 }
 int main(int argc, char *argv[]){
     FILE *entrada =  stdin;
@@ -439,6 +510,29 @@ int main(int argc, char *argv[]){
                     printf("Erro: Task '%s' nao encontrada.\n", subcomando);
                 }
             }
+        }
+        //background
+        else if(strcmp(comando, "start") == 0){
+            char *nome_t = strtok(NULL, " \t");
+            if (nome_t){
+                executar_start(nome_t);
+            }else{
+                printf("Uso incorreto. Sintaxe: start <tarefa>\n");
+            }
+        }
+        else if (strcmp(comando, "jobs") == 0){
+            listar_jobs();
+        }
+        else if (strcmp(comando, "wait")==0){
+            char *id_str = strtok(NULL, " \t");
+            if(id_str){
+                int id = atoi(id_str); //converte um texto para um inteiro 
+                executar_wait(id);
+            }
+            else{
+                printf("Uso incorreto. Sintaxe: wait <jobId>\n");
+            }
+            
         }
 
         // Alteracao do diretorio de Trabalho

@@ -570,3 +570,40 @@ saindo do processflow...
 [?2004lexit
 
 Script done on 2026-08-21 15:13:26-03:00 [COMMAND_EXIT_CODE="0"]
+Script started on 2026-08-22 07:54:09-03:00 [TERM="xterm-256color" TTY="/dev/pts/4" COLUMNS="117" LINES="7"]
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ date
+[?2004lSat Aug 22 07:54:12 -03 2026
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ whoami
+[?2004lgabyv
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ pwd
+[?2004l/home/gabyv/vgjda2
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ .s[K/processflow
+[?2004lprocessflow> task t1 sleep 10
+Task 't1' cadastrada com sucesso.
+processflow> task t2 sleep 5
+Task 't2' cadastrada com sucesso.
+processflow> start t1
+[1] 9729
+processflow> start t2
+[2] 9805
+processflow> jobs
+[1] PID 9729	Running	t1
+[2] PID 9805	Running	t2
+processflow> jobs
+[1] PID 9729	Done	t1
+[2] PID 9805	Done	t2
+processflow> exit
+saindo do processflow... 
+[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [K]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ ./processflow teste_work.txt
+[?2004ltask t1 sleep 2
+start t1
+[1] 10299
+jobs
+[1] PID 10299	Running	t1
+wait 1
+jobs
+[1] PID 10299	Done	t1
+exit[?2004h]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ [K]0;gabyv@Vitria: ~/vgjda2[01;32mgabyv@Vitria[00m:[01;34m~/vgjda2[00m$ exit
+[?2004lexit
+
+Script done on 2026-08-22 07:57:00-03:00 [COMMAND_EXIT_CODE="0"]
