@@ -1,6 +1,0 @@
-task t1 sleep 2
-start t1
-jobs
-wait 1
-jobs
-exit
